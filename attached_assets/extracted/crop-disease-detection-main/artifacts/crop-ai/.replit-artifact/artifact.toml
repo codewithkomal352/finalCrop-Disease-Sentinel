@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "AI Crop Disease & Yield Prediction"
+version = "1.0.0"
+id = "artifacts/crop-ai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24192
+
+[services.development]
+run = "pnpm --filter @workspace/crop-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/crop-ai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/crop-ai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24192"
+BASE_PATH = "/"

@@ -1,0 +1,445 @@
+Build a complete full-stack web application called:
+
+"AI-Powered Crop Disease Detection & Yield Prediction System"
+
+The project is an agricultural AI platform that helps farmers detect crop diseases from leaf images and predict crop yield using machine learning.
+
+IMPORTANT:
+This project must be a fully working application, not a static UI demo.
+
+TECHNOLOGY STACK:
+
+Frontend:
+
+* React.js
+* Vite
+* Bootstrap 5
+* React Router
+* Axios
+* Chart.js
+* Responsive design
+
+Backend:
+
+* Node.js
+* Express.js
+* MongoDB
+* Mongoose
+* JWT Authentication
+* bcrypt
+* Multer for image upload
+
+AI:
+
+* Python
+* FastAPI or Flask for AI service
+* TensorFlow/Keras or compatible image classification model
+* OpenCV
+* Machine Learning model for yield prediction
+
+PROJECT ARCHITECTURE:
+
+frontend/
+backend/
+ai-service/
+
+The frontend communicates with the Node.js Express backend using REST APIs.
+
+The Node.js backend communicates with MongoDB.
+
+The Node.js backend communicates with the Python AI service for crop disease image prediction.
+
+FEATURES:
+
+1. HOME PAGE
+
+Create a modern, professional agriculture AI landing page.
+
+Hero title:
+"AI-Powered Crop Disease Detection & Yield Prediction"
+
+Subtitle:
+"Detect crop diseases early and make smarter farming decisions with Artificial Intelligence."
+
+Buttons:
+
+* Detect Crop Disease
+* Predict Crop Yield
+
+Include sections:
+
+* How It Works
+* AI Features
+* Supported Crops
+* Benefits
+* About the System
+* Footer
+
+Use a clean agriculture-inspired professional UI.
+
+2. AUTHENTICATION
+
+Create:
+
+* Register
+* Login
+* Logout
+
+User fields:
+
+* name
+* email
+* password
+* role
+
+Roles:
+
+* farmer
+* admin
+
+Use JWT authentication.
+
+Passwords must be hashed using bcrypt.
+
+3. FARMER DASHBOARD
+
+Create a responsive dashboard showing:
+
+* Total Predictions
+* Diseases Detected
+* Healthy Crops
+* Average Confidence
+* Recent Predictions
+
+Add charts using Chart.js.
+
+4. CROP DISEASE DETECTION
+
+Create an image upload interface.
+
+User can:
+
+* Upload crop leaf image
+* Preview image
+* Select crop type
+* Submit image for AI analysis
+
+Supported crops can include:
+
+* Tomato
+* Potato
+* Corn
+* Apple
+* Grape
+* Pepper
+
+Flow:
+
+User uploads image
+→ React frontend
+→ Node.js API
+→ Python AI service
+→ AI prediction
+→ Node.js
+→ React frontend
+
+Prediction result should display:
+
+* Crop Name
+* Disease Name
+* Confidence Percentage
+* Disease Status
+* Symptoms
+* Possible Causes
+* Recommended Remedies
+* Prevention Tips
+
+Example:
+
+Disease:
+Tomato Early Blight
+
+Confidence:
+94.5%
+
+Status:
+Disease Detected
+
+Symptoms:
+Dark spots on leaves and yellowing.
+
+Recommended Remedy:
+Remove infected leaves and apply appropriate fungicide according to agricultural guidelines.
+
+Store prediction history in MongoDB.
+
+5. PREDICTION HISTORY
+
+Create a page where users can see previous predictions.
+
+Display:
+
+* Date
+* Crop
+* Disease
+* Confidence
+* Status
+
+Allow users to view prediction details.
+
+6. YIELD PREDICTION
+
+Create a yield prediction form.
+
+Inputs:
+
+* Crop Type
+* Land Area in Acres
+* Soil Type
+* Temperature
+* Rainfall
+* Humidity
+* Fertilizer Usage
+
+Send the data to the backend.
+
+Backend communicates with the Python ML service.
+
+Return:
+
+* Predicted Yield
+* Expected Yield Range
+* Prediction Confidence
+
+Display results with professional cards and charts.
+
+Save yield prediction history in MongoDB.
+
+7. ADMIN DASHBOARD
+
+Create an admin dashboard.
+
+Display:
+
+* Total Users
+* Total Disease Predictions
+* Total Yield Predictions
+* Most Common Diseases
+* Recent Users
+
+Admin can view:
+
+* Users
+* Disease Predictions
+* Yield Predictions
+
+8. DATABASE MODELS
+
+Create Mongoose models:
+
+User:
+
+* name
+* email
+* password
+* role
+* createdAt
+
+DiseasePrediction:
+
+* userId
+* crop
+* imageUrl
+* disease
+* confidence
+* symptoms
+* causes
+* remedies
+* prevention
+* createdAt
+
+YieldPrediction:
+
+* userId
+* crop
+* landArea
+* soilType
+* temperature
+* rainfall
+* humidity
+* fertilizerUsage
+* predictedYield
+* confidence
+* createdAt
+
+9. BACKEND API
+
+Create these endpoints:
+
+POST /api/auth/register
+POST /api/auth/login
+
+POST /api/disease/predict
+GET /api/disease/history
+GET /api/disease/:id
+
+POST /api/yield/predict
+GET /api/yield/history
+
+GET /api/admin/stats
+GET /api/admin/users
+GET /api/admin/predictions
+
+Protect private routes using JWT middleware.
+
+10. AI SERVICE
+
+Create a separate Python AI service.
+
+Disease detection endpoint:
+
+POST /predict-disease
+
+Accept:
+
+* image
+* crop type
+
+Return JSON:
+
+{
+"crop": "Tomato",
+"disease": "Early Blight",
+"confidence": 94.5,
+"status": "Disease Detected"
+}
+
+Also return:
+
+* symptoms
+* causes
+* remedies
+* prevention
+
+Yield prediction endpoint:
+
+POST /predict-yield
+
+Accept crop and environmental parameters.
+
+Return:
+
+* predictedYield
+* confidence
+* expectedRange
+
+IMPORTANT FOR 5-DAY MVP:
+
+Do not spend excessive time training a large deep learning model from scratch.
+
+Create the AI architecture so that a trained model can be plugged in easily.
+
+If a real trained model is not available, implement a clearly separated demo/mock prediction layer for development purposes, but keep the API architecture ready for a real CNN model.
+
+Do NOT falsely claim that a mock prediction is a real AI prediction.
+
+11. UI/UX
+
+Make the application:
+
+* Modern
+* Professional
+* Responsive
+* Mobile friendly
+* Easy for farmers to understand
+
+Use:
+
+* Bootstrap cards
+* Navbar
+* Sidebar dashboard
+* Upload drag-and-drop area
+* Loading spinner
+* Prediction result cards
+* Charts
+* Toast notifications
+* Error messages
+
+12. SECURITY
+
+Use:
+
+* JWT
+* bcrypt
+* Environment variables
+* CORS
+* Input validation
+* File type validation
+* File size validation
+
+Never hardcode:
+
+* MongoDB URI
+* JWT secret
+* API keys
+
+Use .env.
+
+13. PROJECT QUALITY
+
+The application must:
+
+* Run without errors
+* Have clean folder structure
+* Have reusable React components
+* Have proper API error handling
+* Have loading states
+* Have empty states
+* Have responsive design
+* Have README.md
+
+First inspect the existing Replit project structure.
+
+Do not unnecessarily delete existing working code.
+
+Implement the project in phases.
+
+PHASE 1:
+Create frontend UI and routing.
+
+PHASE 2:
+Create Node.js Express backend and MongoDB connection.
+
+PHASE 3:
+Implement authentication.
+
+PHASE 4:
+Implement disease detection API and image upload.
+
+PHASE 5:
+Implement Python AI service.
+
+PHASE 6:
+Implement yield prediction.
+
+PHASE 7:
+Implement dashboard and history.
+
+PHASE 8:
+Test the complete application end-to-end.
+
+At the end, verify that:
+
+Frontend works.
+Backend works.
+MongoDB connects successfully.
+Authentication works.
+Image upload works.
+Disease prediction flow works.
+Yield prediction flow works.
+History works.
+Admin dashboard works.
+
+Do not stop after creating UI.
+
+The final result must be a working full-stack MVP suitable for a college project demonstration.
