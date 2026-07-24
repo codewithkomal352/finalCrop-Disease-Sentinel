@@ -1,0 +1,54 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --bs-primary: #1a6b3c;
+  --bs-primary-rgb: 26, 107, 60;
+  --crop-green: #1a6b3c;
+  --crop-emerald: #22c55e;
+  --crop-light: #f0fdf4;
+  --crop-gold: #d97706;
+  --crop-dark: #1c2b1e;
+}
+
+/* Override Bootstrap primary */
+.btn-primary { background-color: var(--crop-green); border-color: var(--crop-green); }
+.btn-primary:hover { background-color: #155e34; border-color: #155e34; }
+.btn-outline-primary { color: var(--crop-green); border-color: var(--crop-green); }
+.btn-outline-primary:hover { background-color: var(--crop-green); border-color: var(--crop-green); }
+.text-primary { color: var(--crop-green) !important; }
+.bg-primary { background-color: var(--crop-green) !important; }
+.border-primary { border-color: var(--crop-green) !important; }
+.badge.bg-primary { background-color: var(--crop-green) !important; }
+.nav-pills .nav-link.active { background-color: var(--crop-green); }
+.form-check-input:checked { background-color: var(--crop-green); border-color: var(--crop-green); }
+.progress-bar { background-color: var(--crop-green); }
+.page-item.active .page-link { background-color: var(--crop-green); border-color: var(--crop-green); }
+
+/* Utility */
+.bg-crop-light { background-color: var(--crop-light); }
+.bg-crop-dark { background-color: var(--crop-dark); }
+.text-crop-gold { color: var(--crop-gold); }
+.shadow-soft { box-shadow: 0 2px 20px rgba(0,0,0,0.08) !important; }
+.card { border-radius: 12px; border: 1px solid rgba(0,0,0,0.08); }
+.card:hover { transform: translateY(-2px); transition: transform 0.2s ease; }
+.navbar-brand { font-weight: 700; font-size: 1.4rem; color: var(--crop-green) !important; }
+.sidebar { width: 260px; min-height: 100vh; background: var(--crop-dark); color: #fff; }
+.sidebar .nav-link { color: rgba(255,255,255,0.7); border-radius: 8px; margin: 2px 8px; padding: 10px 16px; transition: all 0.2s; }
+.sidebar .nav-link:hover, .sidebar .nav-link.active { background: rgba(255,255,255,0.1); color: #fff; }
+.sidebar .nav-link.active { background: var(--crop-green) !important; color: #fff !important; }
+.hero-section { background: linear-gradient(135deg, var(--crop-dark) 0%, #1a6b3c 60%, #22c55e 100%); min-height: 100vh; }
+.stat-card { border-left: 4px solid var(--crop-green); }
+.upload-area { border: 2px dashed #ced4da; border-radius: 12px; transition: all 0.3s; cursor: pointer; }
+.upload-area:hover, .upload-area.dragover { border-color: var(--crop-green); background-color: var(--crop-light); }
+.confidence-bar .progress { height: 12px; border-radius: 6px; }
+.disease-badge-healthy { background-color: #d1fae5; color: #065f46; }
+.disease-badge-detected { background-color: #fee2e2; color: #991b1b; }
+.feature-icon { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--crop-light); color: var(--crop-green); font-size: 1.5rem; }
+.step-number { width: 48px; height: 48px; border-radius: 50%; background: var(--crop-green); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; }
+.crop-card { transition: all 0.2s; }
+.crop-card:hover { border-color: var(--crop-green) !important; background: var(--crop-light); }
+.admin-stat { border-radius: 12px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.4s ease; }
+.spinner-crop { color: var(--crop-green); }

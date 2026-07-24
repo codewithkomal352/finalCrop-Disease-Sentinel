@@ -1,0 +1,2 @@
+- [CropAI stack decisions](cropai-stack.md) — bcryptjs over bcrypt; Bootstrap 5 not Tailwind; MongoDB over Postgres; axios for file uploads
+- [MongoDB Atlas Replit issue](mongodb-atlas-replit.md) — SSL error 80 = IP not whitelisted in Atlas Network Access; fix = allow 0.0.0.0/0

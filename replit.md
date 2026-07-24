@@ -1,36 +1,59 @@
-# [Project name]
+# CropAI — AI-Powered Crop Disease Detection & Yield Prediction
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A full-stack SaaS application for farmers and agronomists: upload a crop leaf photo to detect diseases, or input environmental data to forecast yield. Includes a farmer dashboard, admin panel, disease library, and full auth.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/crop-app run dev` — run the frontend (port auto-assigned, served at `/`)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port auto-assigned, served at `/api`)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+
+## Required Secrets
+
+- `MONGODB_URI` — MongoDB Atlas connection string (must whitelist Replit IPs or use 0.0.0.0/0 in Atlas Network Access)
+- `JWT_SECRET` — secret key for signing JWT tokens
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- **Frontend**: React 19, Vite, Bootstrap 5, Bootstrap Icons, React Router DOM v6, Chart.js, Axios
+- **Backend**: Express 5, MongoDB + Mongoose, JWT, bcryptjs, Multer (image upload)
+- **API codegen**: Orval (from OpenAPI spec in `lib/api-spec/openapi.yaml`)
+- **Generated client**: `lib/api-client-react/` — React Query hooks for all endpoints
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/crop-app/src/` — frontend React app
+  - `lib/auth.tsx` — AuthProvider + useAuth hook (JWT in localStorage)
+  - `App.tsx` — React Router v6 routes
+  - `components/` — Navbar, Sidebar, Footer, DashboardLayout
+  - `pages/` — Home, Login, Register, Dashboard, Disease Detection/History/Detail, Yield Predict/History, Admin Dashboard/Users/Predictions, Disease Library
+- `artifacts/api-server/src/` — Express API server
+  - `models/` — Mongoose models: User, DiseasePrediction, YieldPrediction
+  - `routes/` — auth, disease, yield, dashboard, admin
+  - `middlewares/auth.ts` — JWT middleware + requireAdmin
+  - `lib/mongodb.ts` — MongoDB connection
+- `lib/api-spec/openapi.yaml` — single source of truth for API contracts
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- MongoDB instead of PostgreSQL (project requirement — disease predictions are document-like)
+- bcryptjs instead of bcrypt (pure JS, avoids native module build issues on Replit)
+- Axios for file upload (disease image detection), generated hooks for all other API calls
+- Bootstrap 5 + Bootstrap Icons exclusively — no Tailwind (requirement)
+- JWT stored in localStorage with setAuthTokenGetter wiring to the generated API client
+- AI fallback: if no Python AI service is running, disease/yield routes use a deterministic mock
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Public pages**: Landing page, Disease Library (12+ disease cards with details)
+- **Farmer dashboard**: Stats cards, Charts, Recent predictions, Quick actions
+- **Disease Detection**: Drag-and-drop image upload → AI analysis → result with confidence, symptoms, remedies
+- **Yield Prediction**: Multi-field form → predicted yield with chart visualization
+- **History pages**: Searchable, filterable prediction history for disease and yield
+- **Admin panel**: Platform stats, user management, all predictions view
 
 ## User preferences
 
@@ -38,8 +61,8 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- MongoDB Atlas: Must add `0.0.0.0/0` to Network Access allowlist, or Replit IPs will be rejected with SSL error 80
+- bcrypt was replaced with bcryptjs — do not revert (bcrypt uses native modules blocked by Replit's firewall)
+- After OpenAPI spec changes, always run codegen before modifying routes or frontend
+- The `lib/db/` and `lib/api-zod/` packages exist but are not used by this project (MongoDB replaces Drizzle/PG)
+- api-server tsconfig has no references to lib/db or lib/api-zod intentionally
